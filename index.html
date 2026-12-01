@@ -4,72 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- DevTools -->
-    <!-- <script src="https://unpkg.com/eruda"></script>
-    <script>eruda.init();</script> -->
+    <script src="https://unpkg.com/eruda"></script>
+    <script>eruda.init();</script>
 
-    <title>Type Fast</title>
+    <title>Type RogueLike</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="everything">
+<div id="game-box">
     <div id="typing-display">
         <div id="cursorMove"></div>
-    </div>
-    
-    <div id="UI">
-        <div id="winsGroup">
-            <div id="lastStats">
-                <span class="winLabel">LAST</span>
-                <div class="lastRow">
-                    <div class="lastStat">
-                        <span class="winLabel">WPM:</span>
-                        <span id="lastWpm">0</span>
-                    </div>
-                     <div class="lastStat">
-                        <span class="winLabel">Acc:</span>
-                        <span id="lastAcc">0</span>
-                    </div>
-                </div>
-            </div>
-        <div id="wins">
-            <span class="winLabel">WINS:</span>
-            <span id="winNumber">0</span>
-        </div>
+    </div> 
 </div>
 
-
-        <div id="difficulty-selections">
-        <button id="easyButton" class="difficultyButton"></button>
-        <button id="mediumButton" class="difficultyButton"></button>
-        <button id="hardButton" class="difficultyButton"></button>
-    </div>
-    <div id="mode-selection">
-        <button id="phraseButton" class="modeButton"></button>
-        <button id="wordButton" class="modeButton"></button>
-    </div>
-    <div id="live-ui">
-        <div class="liveBox">
-            <span class="liveLabel">WPM:</span>
-            <span id="liveWpm" class="liveNumber">0</span>
-        </div>
-        <div class="liveBox">
-            <span class="liveLabel">ACC:</span>
-            <span id="liveAcc" class="liveNumber" >N/A</span>
-    </div>
-    </div>
-<div id="themeSelection">
-    <button id="dark" class="themeButton"></button>
-        <button id="light" class="themeButton"></button>
-        <button id="outside" class="themeButton"></button>
-        <button id="terra" class="themeButton"></button>
-
-        </div>
-    <div id="targetGoal">
-        <div>Try to hit a WPM between <span id="goalWpm">0-0</span></div>
-       <div>And an Accuracy over <span id="goalAcc">0%</span></div>
-    </div>
-</div>
-</div>
 <script src="./scripts/words.js"></script>
 <script src="./scripts/upgrades.js"></script>
 <script src="./scripts/game.js"></script>

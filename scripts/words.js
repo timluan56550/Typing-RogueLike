@@ -1,74 +1,3 @@
-//helps load in the images so it doesnt lag
-const images = [
-'images/buttons/hovered/easyHovered.png',
-  'images/buttons/hovered/mediumHovered.png',
-  'images/buttons/hovered/hardHovered.png',
-  'images/buttons/hovered/phraseHovered.png',
-  'images/buttons/hovered/wordsHovered.png',
-  'images/buttons/hovered/darkHovered.png',
-  'images/buttons/hovered/lightHovered.png',
-  'images/buttons/hovered/terraHovered.png',
-  'images/buttons/hovered/outsideHovered.png',
-  'images/arrow.png'
-]
-images.forEach((src) => {
-  const img = new Image();
-  img.src = src;
-})
-
-
-
-//gives a random item in the bank
-function randomBank(){
-//Picks a random number based on the length of the list
-const randomBankIndex=Math.floor(Math.random()*bank.length)
-console.log(randomBankIndex)
-return bank[randomBankIndex]
-}
-function randomWordBank(){
-    const wordCount=10;
-    let wordPhrase=[];
-    for(let x=0; x<wordCount; x++){
-        const randomWordIndex=Math.floor(Math.random()*wordBank.length)
-        wordPhrase.push(wordBank[randomWordIndex])
-    }
-    //combines them into a single sentence seperated by a space
-return wordPhrase.join(" ")
-}
-
-
-const bank=[
-"The quick brown fox jumps over the lazy dog.",
-"Real green grass grows gigantically against giant, glistening, greenhouses.",
-"terra terra terra terra TERRA terra terra.",
-"Here is a challenge: jEweLrY 659182 -_=^#* IllIliIlil PZpPKpZPkP.",
-"`1234567890-= ~!@#$%^&*()_+ qwertyuiop[]\\ QWERTYUIOP{}| asdfghjkl;' ASDFGHJKL:\" zxcvbnm,./ ZXCVBNM<>?",
-"Six sleek swans swam swiftly southwards.",
-"Peter Piper picked a peck of pickled peppers.",
-"Rubber baby buggy bumpers bounce brightly.",
-"Fresh fried fish, fish fresh fried, fried fish fresh.",
-"The only way to do great work is to love what you do.",
-"In the middle of difficulty lies opportunity.",
-"Success is not final, failure is not fatal: it is the courage to continue that counts.",
-"To be, or not to be, that is the question.",
-"Do what you can, with what you have, where you are.",
-"Franz jagt im komplett verwahrlosten Taxi quer durch Bayern",
-"Minimum aluminum fulfillment columns usually manipulate multi-million municipal minimums.",
-"\"Wait!\" she shouted, \"Did you actually say, 'The project is 99.9% complete'?\"",
-"AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz",
-"We saw eight smart cats swim swiftly across a vast, rough, western sea surface.",
-"(o_o) (x_x) (>_<) (^_^) (:-P) [-_-] <O_o>",
-"(-_-;)~* (='.'=) /(-_-)\\ (T_T) (..;)~!",
-"\\o/ \\o/ *~=>(:::) d(-_-)b (>_>)",
-"( ? _ ? ) (=^._.^=) \\('0')/ <(*_*<)",
-"Learning to type fast requires consistent practice every single day.",
-"Keep your fingers relaxed on the home row keys for optimal speed.",
-"Consistency is much more important than raw speed when building accuracy.",
-"The library was quiet, except for the soft sound of rain outside."
-
-
-]
-//top 500 most common english words got it from https://www.smart-words.org/500-most-commonly-used-english-words.html
 const wordBank=[
     "the", "of", "to", "and", "a", "in", "is", "it", "you", "that", "he", "was", "for", "on", "are", "with", "as", "I", "his", "they",
   "be", "at", "one", "have", "this", "from", "or", "had", "by", "hot", "but", "some", "what", "there", "we", "can", "out", "other", "were", "all",
@@ -97,3 +26,58 @@ const wordBank=[
   "foot", "yet", "busy", "test", "record", "boat", "common", "gold", "possible", "plane", "age", "dry", "wonder", "laugh", "thousand", "ago", "ran", "check", "game",
   "shape", "yes", "hot", "miss", "brought", "heat", "snow", "bed", "bring", "sit", "perhaps", "fill", "east", "weight", "language", "among"
 ]
+
+
+
+function randomWordPhrase(){
+    const wordCount=25;
+    let wordPhrase=[];
+    for(let x=0; x<wordCount; x++){
+        const randomWordIndex=Math.floor(Math.random()*wordBank.length)
+        wordPhrase.push(wordBank[randomWordIndex])
+      }
+return wordPhrase.join(" ")
+}
+
+
+
+
+
+
+
+// function randomSetPhrase(){
+// const randomBankIndex=Math.floor(Math.random()*bank.length)
+// console.log(randomBankIndex)
+// return bank[randomBankIndex]
+// }
+
+// const bank=[
+// "The quick brown fox jumps over the lazy dog.",
+// "Real green grass grows gigantically against giant, glistening, greenhouses.",
+// "terra terra terra terra TERRA terra terra.",
+// "Here is a challenge: jEweLrY 659182 -_=^#* IllIliIlil PZpPKpZPkP.",
+// "`1234567890-= ~!@#$%^&*()_+ qwertyuiop[]\\ QWERTYUIOP{}| asdfghjkl;' ASDFGHJKL:\" zxcvbnm,./ ZXCVBNM<>?",
+// "Six sleek swans swam swiftly southwards.",
+// "Peter Piper picked a peck of pickled peppers.",
+// "Rubber baby buggy bumpers bounce brightly.",
+// "Fresh fried fish, fish fresh fried, fried fish fresh.",
+// "The only way to do great work is to love what you do.",
+// "In the middle of difficulty lies opportunity.",
+// "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+// "To be, or not to be, that is the question.",
+// "Do what you can, with what you have, where you are.",
+// "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern",
+// "Minimum aluminum fulfillment columns usually manipulate multi-million municipal minimums.",
+// "\"Wait!\" she shouted, \"Did you actually say, 'The project is 99.9% complete'?\"",
+// "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz",
+// "We saw eight smart cats swim swiftly across a vast, rough, western sea surface.",
+// "(o_o) (x_x) (>_<) (^_^) (:-P) [-_-] <O_o>",
+// "(-_-;)~* (='.'=) /(-_-)\\ (T_T) (..;)~!",
+// "\\o/ \\o/ *~=>(:::) d(-_-)b (>_>)",
+// "( ? _ ? ) (=^._.^=) \\('0')/ <(*_*<)",
+// "Learning to type fast requires consistent practice every single day.",
+// "Keep your fingers relaxed on the home row keys for optimal speed.",
+// "Consistency is much more important than raw speed when building accuracy.",
+// "The library was quiet, except for the soft sound of rain outside."
+// ]
+//top 500 most common english words got it from https://www.smart-words.org/500-most-commonly-used-english-words.html

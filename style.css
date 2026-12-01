@@ -1,240 +1,46 @@
 /* @import url('https://googleapis.com'); */
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap');
 body{
-background-color: lightslategrey;
 margin: 0;
 padding: 0;
-
+font-family: 'Roboto Mono' monospace;
+background-color: #212830;
 display: flex;
 justify-content: center;
 align-items: center;
-min-height: 100vh;
+height: 100vh;
+width: 100vw;
 overflow: hidden;
 }
-#everything{
+#game-box{
+    position: absolute;
     width: 100vw;
     height: 100vh;
-    aspect-ratio: 16/9;
-
-    max-width: calc(100vh * (16 / 9));
-    max-height: calc(100vw * (9 / 16));
     background-color: #212830;
-    /* Parent refrence point */
-    position: relative;
     box-sizing: border-box;
     
     display: flex;
     justify-content: center;
     align-items: center;
-    /* height and width */
-    container-type: size;
-    /* padding: 5cqmin; */
-}
-
-/* THEMES */
-
-/* light theme */
-#everything.light{
-    background-color: #e1dada;
-}
-#everything.light #typing-display,
-#everything.light #targetGoal
-{
-    background-color: #ffffff;
-}
-#everything.light .liveNumber.hidden{
-    font-size: 5cqmin;
-    color: #a4aaa5;
-}
-#everything.light .letter.untyped,
-#everything.light .liveLabel,
-#everything.light #targetGoal,
-#everything.light .winLabel{
-    
-    color: black;
-}
-#everything.light #cursorMove{
-    background-color: rgb(20, 41, 135);
-}
-#everything.light .letter.correct{
-    color: rgb(84, 80, 80);
-}
-#everything.light .liveNumber{
-    color: rgb(116, 117, 102);
-}
-#everything.light #winNumber{
-    color: rgb(244, 187, 68);
-}
-/* Dark them */
-#everything.dark{
-    background-color: #212830;
-}
-#everything.dark #typing-display,
-#everything.dark #targetGoal
-{
-    background-color: rgb(54, 59, 59);
-}
-#everything.dark .letter.untyped{
-    color: #768082;
-}
-#everything.dark .liveLabel,
-#everything.dark #targetGoal{
-color: #c7d0d7;
-}
-#everything.dark .letter.correct{
-       color: #dae3eb;
-
-}
-#everything.dark .liveNumber{
-    color: #41ce5c;
-}
-#everything.dark .liveNumber.hidden{
-    font-size: 5cqmin;
-    color: #2a452f;
-}
-
-
-/* TERRA THEMEMEMEMEMEMEMEMEMEM */
-#everything.terra{
-    background-color: #ffca86;
-}
-#everything.terra #cursorMove{
-    background-color:  sienna;
-}
-#everything.terra #typing-display,
-#everything.terra #targetGoal
-{
-    background-color: #e9ae65;
-    font-family: 'Fredoka', monospace;
-}
-#everything.terra .liveLabel,
-#everything.terra #targetGoal,
-#everything.terra .winLabel
-
-{
-    font-size: 7cqmin;
-    font-family: 'Fredoka', monospace;
-    color: #93582c;
-    /* border of eahc letters */
-    /* -webkit-text-stroke: 0.1cqmin black; */
-}
-
-#everything.terra .liveNumber.hidden{
-    font-size: 10cqmin;
-    color: #eec35f;
-}
-#everything.terra .letter.untyped{
-    color: #532d1c;
-}
-
-#everything.terra .letter.correct{
-       color: #dae3eb;
-
-}
-#everything.terra .liveNumber,
-#everything.terra #winNumber
-
-{
-    font-size: 7cqmin;
-        font-family: 'Fredoka', monospace;
-
-    color: #daa127;
-}
-#everything.terra .liveNumber {
-  font-size: 10cqmin;
-  font-family: 'Fredoka', monospace;
-  color: #daa127;
-}
-#everything.terra #lastWpm,
-#everything.terra #lastAcc {
-  font-size: 7cqmin;
-  font-family: 'Fredoka', monospace;
-  color: #daa127;
-}
-#everything.terra .liveBox,
-#everything.terra #wins{
-    gap: 1cqmin;
-}
-
-/* Outside */
-#everything.outside{
-    background-image: url('images/grass.png');
-}
-#everything.outside #cursorMove{
-    background-color: rgb(0, 1, 6);
-}
-#everything.outside #typing-display,
-#everything.outside #targetGoal
-{
-    background-color: #9df42b;
-    font-family: 'Ubuntu', monspace;
-}
-#everything.outside #lastWpm,
-#everything.outside #lastAcc,
-#everything.outside #winNumber{
-  font-size: 7cqmin;
-  font-family: 'Ubuntu', monospace;
-  color: #3cde72;
-}
-#everything.outside .liveNumber.hidden{
-    font-size: 10cqmin;
-    color: #245415;
-}
-#everything.outside .letter.untyped{
-    color: #102701;
-}
-#everything.outside .liveLabel,
-#everything.outside .winLabel
-{
-    font-size: 7cqmin;
-    font-family: 'Ubuntu', monospace;
-    /* -webkit-text-stroke: 0.2cqmin black; */
-    color: #e2efda;
-    /* border of eahc letters */
-    /* -webkit-text-stroke: 0.1cqmin black; */
-}
-#everything.outside #targetGoal{
-    font-size: 7cqmin;
-    font-family: 'Ubuntu', monospace;
-    color: #29381f;
-}
-#everything.outside .letter.correct{
-       color: #26ff00;
-
-}
-#everything.outside .liveNumber,
-#everything.outside #winGroup
-{
-    font-size: 10cqmin;
-        font-family: 'ubuntu', monospace;
-
-    color: #3cde72;
-}
-#everything.outside .liveBox,
-#everything.outside #wins{
-    gap: 1cqmin;
 }
 
 
 
-/* cqmin-picks the lower between block and inline */
+
+
 #typing-display{
-    font-size: 7.5cqmin;
+    position: absolute;
+    width: 70vw;
+    font-size: 2rem;
     font-family: 'Roboto Mono',monospace;
-    /* makes it easier to read each character */
-    letter-spacing: 0.1cqmin;
-    /* Testing this value might change if its not something I'm looking for */
+    letter-spacing: 0.05rem;
     white-space: pre-wrap;
     overflow-wrap: break-word;
-    word-break: break-word;
-    text-align: center;
-    /* border: 2px dashed gold; */
-    /* box-sizing: border-box; */
-    margin: 4cqmin;
-    padding: 3cqmin 10cqmin;
+    /* word-break: break-word; */
+    text-align: left;
+    box-sizing: border-box;
+    padding: 2rem 3rem;
+    border-radius: 0.5rem;
     background-color: rgb(54, 59, 59);
 }
 #typing-display.typing #cursorMove{
@@ -245,6 +51,10 @@ color: #c7d0d7;
 /*letters with diff classes */
 .letter{
     white-space: pre-wrap;
+}
+.word{
+    display: inline-block;
+    white-space: nowrap;
 }
 .letter.untyped{
 color: #768082;
@@ -259,15 +69,6 @@ color: #768082;
 .letter.errorWord{
     text-decoration: underline #fd3a3a 0.2cqmin;
 }
-/* puts the wrong key over the space without breaking the wrapping */
-.letter.incorrect[data-wrong-char]::after{
-    content: attr(data-wrong-char);
-    position:absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-    color: #fd3a3a;
-}
 
 /* cursor stuff */
 @keyframes blink{
@@ -275,316 +76,13 @@ color: #768082;
     50%{opacity:0;}
     100%{opacity:1;}
 }
-#UI{
-        font-family: 'Roboto Mono',monospace;
-
-    display: grid;
-    position: absolute;
-    inset: 0cqmin;
-    box-sizing: border-box;
-   grid-template-rows: auto 1fr auto;
-   /* helped center */
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-   pointer-events: none;
-
-
-}
-#live-ui{
-    grid-row: 3;
-    grid-column: 2;
-    justify-self: flex-end;
-    align-self: flex-end;
-    margin-right: 20cqmin;
-    display: flex;
-    gap: 8cqmin;
-    font-size: 5cqmin;
-    color: #c7d0d7;
-    /* border: 2px dashed gold; */
-    pointer-events: auto;
-    margin-bottom: 5cqmin;
-        font-family: 'Press Start 2P', monospace;
-
-}
-.liveBox{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5cqmin;
-}
-.liveLabel{
-    font-size: 6cqmin;
-    color: #c7d0d7;
-}
-.liveNumber{
-    font-size: 7cqmin;
-    font-weight: bold;
-    color: #41ce5c;
-}
-.liveNumber.hidden{
-    font-size: 5cqmin;
-    color: #2a452f;
-}
-#targetGoal{
-     grid-row: 1;
-    grid-column: 2;
-    justify-self: center;
-    align-self: flex-start;
-    margin-top: 7cqmin;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3cqmin;
-    font-size: 3.5cqmin;
-    color: #c7d0d7;
-    /* border: 2px dashed gold; */
-    pointer-events: auto;
-    font-family: 'Press Start 2P', monospace;
-    padding: 2cqmin 2cqmin;
-        background-color: rgb(54, 59, 59);
-
-
-   
-}
-#winsGroup{
-    grid-row: 3;
-    grid-column: 1;
-    justify-self: start;
-    align-self: flex-end;
-    margin-bottom:  5cqmin;
-    margin-left: 3cqmin;
-    max-width: 100%;
-    display: flex;
-    align-items: flex-end;
-    gap: 2cqmin;
-    font-family: 'Press Start 2P', monospace;
-    padding: 0;
-}
-#lastStats{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0cqmin;
-}
-.lastRow{
-    display: flex;
-    gap:1cqmin;
-    text-align: center;
-}
-.lastStat{
-    display: flex;
-    flex-direction: column;
-    gap: 0cqmin;
-    align-items: center;  
-    
-}
-#lastWpm{
-    font-size: 6cqmin;
-    font-weight: bold;
-    color: #41ce5c;
-}
-#lastAcc{
-    font-size: 6cqmin;
-    font-weight: bold;
-    color: #41ce5c;
-}
-#wins{
-    grid-row: 3;
-    grid-column: 1;
-    justify-self:center;
-    align-self: center;
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3cqmin;
-    font-family: 'Press Start 2P', monospace;
-
-}
-.winLabel{
-    font-size: 4cqmin;
-    color: #c7d0d7;
-}
-#winNumber{
-    font-size: 6cqmin;
-    font-weight: bold;
-    color: #41ce5c;
-}
-#difficulty-selections{
-    grid-row: 1;
-    grid-column: 1;
-    justify-self: start;
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-
-    /* border: 2px dashed gold; */
-    pointer-events: auto;
-    padding-left: 5cqmin;
-}
-
-#mode-selection{
-    grid-row: 1;
-    grid-column: 3;
-    justify-self: end;
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    gap: 1cqmin;
-    /* border: 2px dashed gold; */
-    pointer-events: auto;
-    padding-right: 5cqmin;
-}
-
-.modeButton{
-    position: relative;
-    width: 20cqmin;
-     aspect-ratio: 3/2;
-    cursor: pointer;
-    border: none;
-    background-color: transparent;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    image-rendering:    pixelated;
-    image-rendering: crisp-edges;
-}
-.modeButton:hover{
-    filter: brightness(150%);
-}
-.modeButton.active{
-    filter: brightness(50%);
-    transform: translateY(0.2cqmin)
-}
-.modeButton::before{
-    content:'';
-    position: absolute;
-    top: 50%;
-    left:-3.5cqmin;
-    width: 2.5cqmin;
-    height: 2.5cqmin;
-    background-image: url('images/arrow.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-    image-rendering:    pixelated;
-    image-rendering: crisp-edges;
-    pointer-events: none;
-}
-.modeButton:hover::before{
-    opacity: 1;
-    animation: arrow 1.5s infinite steps(1);
-}
 #cursorMove{
     position: absolute;
-    width: 0.6cqmin;
-    height:7cqmin;
+    width: 0.24rem;
+    height:2rem;
     background-color: #41ce5c;
-    transform: translateY(1.3cqmin);
-    border-radius: 1cqmin;
+    transform: translateY(0.3rem);
+    border-radius: 1rem;
     transition: left 0.13s ease-out, top 0.1s ease-out;
     animation: blink 1s infinite;
-}
-/* button stuff */
-.difficultyButton{
-    position: relative;
-     width: 17cqmin;
-     aspect-ratio: 3/2;
-    font-family: 'Roboto Mono', monospace;
-    font-size: 3cqmin;
-    text-align: center;
-    cursor: pointer;
-    border: none;
-    background-color: transparent;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    image-rendering:    pixelated;
-    image-rendering: crisp-edges;
-    filter: brightness(100%);
-    transition: filter 0.1s ease;
-}
-.difficultyButton:hover{
-    filter: brightness(125%);
-}
-.difficultyButton.active{
-    filter: brightness(50%);
-    transform: translateY(0.2cqmin)
-}
-
-#easyButton{background-image: url('images/buttons/unhovered/easyUnhovered.png');}
-#mediumButton{background-image: url('images/buttons/unhovered/mediumUnhovered.png');}
-#hardButton{background-image: url('images/buttons/unhovered/hardUnhovered.png');}
-#phraseButton{background-image: url('images/buttons/unhovered/phraseUnhovered.png');}
-#wordButton{background-image: url('images/buttons/unhovered/wordsUnhovered.png');}
-#dark{background-image: url('images/buttons/unhovered/darkUnhovered.png');}
-#light{background-image: url('images/buttons/unhovered/lightUnhovered.png');}
-#terra{background-image: url('images/buttons/unhovered/terraUnhovered.png');}
-#outside{background-image: url('images/buttons/unhovered/grassUnhovered.png');}
-
-#easyButton:hover{background-image: url('images/buttons/hovered/easyHovered.png');}
-#mediumButton:hover{background-image: url('images/buttons/hovered/mediumHovered.png');}
-#hardButton:hover{background-image: url('images/buttons/hovered/hardHovered.png');}
-#phraseButton:hover{background-image: url('images/buttons/hovered/phraseHovered.png');}
-#wordButton:hover{background-image: url('images/buttons/hovered/wordsHovered.png');}
-#dark:hover{background-image: url('images/buttons/hovered/darkHovered.png');}
-#light:hover{background-image: url('images/buttons/hovered/lightHovered.png');}
-#terra:hover{background-image: url('images/buttons/hovered/terraHovered.png');}
-#outside:hover{background-image: url('images/buttons/hovered/grassHovered.png');}
-
-
-
-.difficultyButton::before{
-    content:'';
-    position: absolute;
-    top: 50%;
-    left:-3.5cqmin;
-    width: 2.5cqmin;
-    height: 2.5cqmin;
-    background-image: url('images/arrow.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0;
-    image-rendering:    pixelated;
-    image-rendering: crisp-edges;
-    pointer-events: none;
-}
-.difficultyButton:hover::before{
-    opacity: 1;
-    animation: arrow 1.5s infinite steps(1);
-}
-
-#themeSelection{
-    grid-row: 3;
-    grid-column: 3;
-    display: grid;
-    justify-self: end;
-    align-self: flex-end;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-
-    gap: 1cqmin;
-    pointer-events: auto;
-}
-.themeButton{
-    width: 20cqmin;
-     aspect-ratio: 3/2;
-    cursor: pointer;
-    border: none;
-    background-color: transparent;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    image-rendering:    pixelated;
-    image-rendering: crisp-edges;
-}
-.themeButton:hover{
-    filter: brightness(150%);
-}
-.themeButton.active{
-    filter: brightness(20%);
-    transform: translateY(0.2cqmin) 
-}
-
-@keyframes arrow{
-    0%{transform: translateY(-50%) translateX(0);}
-    50%{transform: translateY(-50%) translateX(-0.8cqmin);}
 }
