@@ -30,7 +30,7 @@ overflow: hidden;
     width: 70vw;
     font-size: 2rem;
     height:  12.4rem;
-    padding-top: 2.8rem;
+    /* padding-top: 2.8rem; */
     padding-bottom: 2.8rem;
     overflow-y: hidden;
     scroll-behavior: smooth;

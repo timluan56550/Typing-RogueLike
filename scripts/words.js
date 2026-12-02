@@ -36,7 +36,8 @@ function randomWordPhrase(){
         const randomWordIndex=Math.floor(Math.random()*wordBank.length)
         wordPhrase.push(wordBank[randomWordIndex])
       }
-return wordPhrase.join(" ")
+    const phrase=wordPhrase.join(" ")
+    return phrase.charAt(0).toUpperCase()+phrase.slice(1)
 }
 
 

@@ -199,23 +199,34 @@ function moveCursor(){
     const letterSpan=typingDisplay.querySelectorAll(".letter")
     if(letterSpan.length===0) return;
     
-
     const isAtEnd=currentIndex>=letterSpan.length;
     const targetSpan= isAtEnd ? letterSpan[letterSpan.length-1] : letterSpan[currentIndex]
 
     const leftPosition=targetSpan.offsetLeft + (isAtEnd ? targetSpan.offsetWidth:0)
     cursorElement.style.left=leftPosition+"px"
     cursorElement.style.top=targetSpan.offsetTop+"px";
-    //if current letter offset top is greater than the current lines top
-    if (targetSpan.offsetTop>lineTop){
+
+    const targetLineTop=targetSpan.offsetTop
+    if(targetLineTop>lineTop){
         letterSpan.forEach(letter=>{
             if(letter.offsetTop===lineTop){
                 letter.classList.add("completed")
             }
         })
     }
-    typingDisplay.scrollTop=(targetSpan.offsetTop-letterSpan[0].offsetTop)
-    lineTop=targetSpan.offsetTop
+    letterSpan.forEach(letter=>{
+        if(letter.offsetTop===targetLineTop){
+            letter.classList.remove("completed")
+        }
+    })
+
+    const lineHeight=targetSpan.offsetHeight || 0
+    const targetCenter=targetLineTop + (lineHeight/2)
+    typingDisplay.scrollTop=Math.max(0,
+        targetCenter-(typingDisplay.clientHeight/2)
+    )
+
+    lineTop=targetLineTop
 }
     
 window.addEventListener("resize",()=>{
