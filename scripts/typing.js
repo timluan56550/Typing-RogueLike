@@ -4,8 +4,7 @@ let currentStartIndex=0;
 let typingTimer=null;
 let gameStartTime=0;
 let isGameActive=true
-
-
+let lineTop=0
 
 const keyboard=new Audio("audio/sound/keyboard.mp3");
 const backgroundMusic=new Audio("audio/music/background.mp3");
@@ -74,9 +73,13 @@ function spawnNewPhrase(){
 
         typingDisplay.appendChild(wordElement)
     }
-    moveCursor();
+    typingDisplay.scrollTop=0;
+    const firstLetter=typingDisplay.querySelector(".letter")
+    lineTop=firstLetter.offsetTop
+        moveCursor();
 
 }
+
 
 
 
@@ -203,6 +206,16 @@ function moveCursor(){
     const leftPosition=targetSpan.offsetLeft + (isAtEnd ? targetSpan.offsetWidth:0)
     cursorElement.style.left=leftPosition+"px"
     cursorElement.style.top=targetSpan.offsetTop+"px";
+    //if current letter offset top is greater than the current lines top
+    if (targetSpan.offsetTop>lineTop){
+        letterSpan.forEach(letter=>{
+            if(letter.offsetTop===lineTop){
+                letter.classList.add("completed")
+            }
+        })
+    }
+    typingDisplay.scrollTop=(targetSpan.offsetTop-letterSpan[0].offsetTop)
+    lineTop=targetSpan.offsetTop
 }
     
 window.addEventListener("resize",()=>{

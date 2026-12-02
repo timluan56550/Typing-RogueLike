@@ -24,24 +24,27 @@ overflow: hidden;
     align-items: center;
 }
 
-
-
-
-
 #typing-display{
+
     position: absolute;
     width: 70vw;
     font-size: 2rem;
+    height:  12.4rem;
+    padding-top: 2.8rem;
+    padding-bottom: 2.8rem;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
     font-family: 'Roboto Mono',monospace;
     letter-spacing: 0.05rem;
     white-space: pre-wrap;
     overflow-wrap: break-word;
-    /* word-break: break-word; */
     text-align: left;
     box-sizing: border-box;
-    padding: 2rem 3rem;
-    border-radius: 0.5rem;
+    line-height: 2.8rem;
+    box-sizing: border-box;
     background-color: rgb(54, 59, 59);
+    border-radius: 0.5rem;
+    border: 2rem solid rgb(54, 59, 59) ;
 }
 #typing-display.typing #cursorMove{
     animation:none;
@@ -86,3 +89,28 @@ color: #768082;
     transition: left 0.13s ease-out, top 0.1s ease-out;
     animation: blink 1s infinite;
 }
+.letter.completed{
+opacity: 0.18;
+transition: opacity 0.5s ease-out;
+}
+/* #popup-Stack{
+    position: absolute;
+    left: -12vw;
+    top: 10vh;
+    width: 10vw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    pointer-events: none;
+
+}
+
+.stackedPopup{
+    font-family: 'Press Start 2P',monospace;
+    font-weight: bold;
+    font-size: calc(1vw + 1vh);
+    color: black;
+    animation: fadeOutUp 1.5s forwards;
+    white-space: nowrap;
+} */
