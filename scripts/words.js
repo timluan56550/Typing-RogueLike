@@ -27,17 +27,17 @@ const wordBank=[
   "shape", "yes", "hot", "miss", "brought", "heat", "snow", "bed", "bring", "sit", "perhaps", "fill", "east", "weight", "language", "among"
 ]
 
-
+const wordCount=25;
 
 function randomWordPhrase(){
-    const wordCount=25;
+    
     let wordPhrase=[];
     for(let x=0; x<wordCount; x++){
         const randomWordIndex=Math.floor(Math.random()*wordBank.length)
         wordPhrase.push(wordBank[randomWordIndex])
       }
     const phrase=wordPhrase.join(" ")
-    return phrase.charAt(0).toUpperCase()+phrase.slice(1)
+    return phrase.charAt(0).toUpperCase()+phrase.slice(1)+"."
 }
 
 

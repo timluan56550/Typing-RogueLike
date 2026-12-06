@@ -1,22 +1,186 @@
 let round=0;
 let currentTarget=null;
 let streak=0
-
-
-function evaluateRound({rawWPM, accuracy}){
-   round++    
+let maxStreak=0
+let backspaceCount=0;
+function wait(time){
+    return new Promise(
+        done=>setTimeout(done, time)
+    )
+}
+class endRoundStats{
+    constructor(errors, accuracy, wpm, maxStreak, backspaces){
+        this.errors=errors;
+        this.accuracy=accuracy;
+        this.wpm=wpm;
+        this.maxStreak=maxStreak;
+        this.backspaceCount=backspaces;
+    }
+    isFlawless(){
+        return (this.accuracy===100&&this.backspaceCount===0)
+    }
+    isPerfected(){
+        return (this.accuracy===100 && this.backspaceCount!==0)
+    }
+    isFlow(){
+        return this.accuracy>60&&this.accuracy<=100&&this.backspaceCount===0
+    }
+    // isHighStreak(){
+    //     return this.maxStreak>=wordCount/1.5
+    // }
+    getWpmTier(){
+        if (this.wpm>=100){
+            return "WPM: "+this.wpm
+        }
+        else if (this.wpm>=75){
+            return "WPM: "+this.wpm
+        }
+        else if (this.wpm>=60){
+            return "WPM: "+this.wpm
+        }
+        else if (this.wpm>=40){
+            return "WPM: "+this.wpm
+        }
+        else if (this.wpm>=20){
+            return "WPM: "+this.wpm
+        }
+        else{
+            return "WPM: "+this.wpm
+        }
+    }
 }
 
+
+async function endRound(stats) {
+    const popupStack =document.getElementById("popup-stack")
+    popupStack.innerHTML=""
+    const earnedStats=[]
+    const wpmTier=stats.getWpmTier()
+
+    if(stats.isFlawless()){
+        earnedStats.push({
+            text: "Flawless! (100% Accuracy, 0 Backspaces)",
+            color: "#FBBF24"
+            //#D97706
+        })
+    }else if(stats.isPerfected()){
+        earnedStats.push({
+            text: "Perfected! (100% Accuracy)",
+            color: "#CBD5E1"
+            //#64748B
+        })
+    }else if(stats.isFlow()){
+        earnedStats.push({
+            text: "Pure Flow! (0 Backspaces)",
+            color: "#22D3EE"
+            //#0891B2
+        })
+    }else{
+        earnedStats.push({
+            text: "Accuracy: "+stats.accuracy+"%",
+            color: "#4ADE80"
+            //#16A34A
+        })
+    }
+    //  if (stats.isHighStreak()){}
+        earnedStats.push({
+            text:`Highest Streak: ${stats.maxStreak} words`,
+            color: "#D97706"
+        })
+    
+    earnedStats.push(
+        {
+            text: wpmTier,
+            color: "#64748B"
+
+        }
+    )
+
+    earnedStats.push({
+        text: "Phrase complete Bonus!",
+        color: "#16A34A"
+    })
+
+    await wait(500)
+    let skip=false;
+    const isSkip=(e)=>{
+        if(e.code==="Space"){
+            skip=true;
+        }
+    }
+
+    window.addEventListener("keydown", isSkip);
+    for(let x=0; x<earnedStats.length; x++){
+        if (skip) break;
+        const item=earnedStats[x]
+
+        console.log(item.text)
+
+        const popup=document.createElement("div")
+        popup.className="stacked-popup";
+        popup.style.color= item.color;
+        popup.innerText=item.text
+        popupStack.appendChild(popup)
+    
+
+    for (let x=0; x<1000; x+=50){
+        if(skip) break;
+        await wait(50)
+    }
+}
+    if(skip){
+        popupStack.innerHTML=""
+        earnedStats.forEach(item => {
+            const popup=document.createElement("div")
+            popup.className="stacked-popup";
+            popup.style.color= item.color;
+            popup.innerText=item.text
+            popupStack.appendChild(popup)
+        });
+    }
+
+    window.removeEventListener("keydown", isSkip)
+    await waitSpaceBar();
+
+    popupStack.innerHTML="";
+    backspaceCount=0
+    streak=0
+    maxStreak=0
+    updateStreakUI()
+
+    spawnNewPhrase()
+}
+function waitSpaceBar(){
+    return new Promise((done)=>{
+        const space=(e)=>{
+        if (e.code==="Space"){
+            window.removeEventListener("keydown", space)
+            done()
+        }
+        }
+        window.addEventListener("keydown", space)
+    })
+}
+
+
+
+//INCORRECT
 function onWordCompleteWithErrors(){
     streak=0;
+    updateStreakUI()
+
 }
+//CORRECT
 function onWordCompleteWithoutErrors(){
     streak++;
+    if(streak>maxStreak){
+    maxStreak=streak}
+    updateStreakUI()
+
 }
 
 function calcAccuracy(length,errors){
     const accuracy=Math.floor(((length-errors)/length)*100)
-    console.log(accuracy)
     return accuracy;
 }
 
@@ -30,4 +194,24 @@ function calcWPM(length, gameStartTime, errors){
 
     return {rawWPM, netWPM, accuracy}
 }
+function updateStreakUI(){
+    const container=document.getElementById("streak-stuff")
+    const countDisplay=document.getElementById("streak-count")
+    countDisplay.innerText=streak;
+    container.classList.remove("flame-1", "flame-2", "flame-3")
+    if(streak>0){
+        countDisplay.classList.remove("change");
+        //makes it reset
+        void countDisplay.offsetHeight; 
+        countDisplay.classList.add("change")
+    }
+    if(streak>=25){
+        container.classList.add("flame-3")
+    } else if (streak>=15){
+        container.classList.add("flame-2")
+    } else if (streak>=5){
+        container.classList.add("flame-1")
+    }
+}
+
 

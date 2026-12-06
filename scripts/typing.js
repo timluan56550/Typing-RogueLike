@@ -30,7 +30,7 @@ document.addEventListener('keydown', activateAudio)
 
 
 function soundKeyboard(){
-cloneKeyboard=keyboard.cloneNode();
+const cloneKeyboard=keyboard.cloneNode();
 cloneKeyboard.volume=0.1;
 cloneKeyboard.speed=1.3
 cloneKeyboard.play();
@@ -46,7 +46,7 @@ function spawnNewPhrase(){
     currentIndex=0;
     currentStartIndex=0;
     isGameActive=true;
-
+    
     typingDisplay.innerHTML="";
     const cursorElement=document.createElement("div")
     cursorElement.id="cursorMove"
@@ -103,6 +103,7 @@ window.addEventListener("keydown", (e)=>{
 
     if(e.key==="Backspace"){
         if(currentIndex>currentStartIndex){
+        backspaceCount++
         currentIndex--;
         const activeLetter=letter[currentIndex]
         activeLetter.classList.remove("correct", "incorrect")
@@ -150,12 +151,19 @@ if(targetLetter===" "&& e.key!==" "){
     }
    
     if(currentIndex>=currentPhrase.length){
-        console.log("new phrase")
+        isGameActive=false
+        const cursorElement=document.getElementById("cursorMove")
+        cursorElement.style.display="none"
+        letter.forEach((charSpan)=>{
+            charSpan.classList.add("completed")
+        })
         const totalErrors=typingDisplay.querySelectorAll(".letter.incorrect").length;
-        const finalStats=calcWPM(currentPhrase.length, gameStartTime, totalErrors);
-        evaluateRound(finalStats)
+        const result=calcWPM(currentPhrase.length, gameStartTime, totalErrors);
+        const roundStats =new endRoundStats(
+            totalErrors, result.accuracy, result.netWPM, maxStreak, backspaceCount)
+        endRound(roundStats);
         gameStartTime=0;
-        setTimeout(spawnNewPhrase,500);
+        return;
     }
     moveCursor();
 
