@@ -8,6 +8,98 @@ function wait(time){
         done=>setTimeout(done, time)
     )
 }
+class healthStuff{
+    constructor(maxHP=100, tick=6000){
+        this.hp=maxHP
+        this.maxHP=maxHP
+        this.tick=tick
+
+        this.isRunning=false;
+        this.lastFrame=null;
+        this.elapsedTicks=0;
+this.popupTimeout=null;
+
+        this.baseTickDamage=1;
+        this.baseMistypeDamage=2;
+        this.tickDamage=1
+        this.mistypeDamage=2;
+
+        this.hpDisplay=document.getElementById("health-stuff")
+        this.hpFillDisplay=document.getElementById("hp-fill")
+        this.hpCountDisplay=document.getElementById("hp-count")
+        this.damageProgressDisplay=document.getElementById("damage-progress")
+        this.damageCountDisplay=document.getElementById("damage-count")
+    
+        this.loop=this.loop.bind(this);
+        this.updateUI()
+    }
+    updateUI(){
+        const percent=(this.hp/this.maxHP)*100;
+        this.hpFillDisplay.style.width=percent+"%"
+        this.hpCountDisplay.innerText=this.hp+" / "+this.maxHP
+    }
+    takeDamage(amount){
+        this.hp=Math.max(0,this.hp-amount)
+        this.updateUI()
+        
+        this.damageCountDisplay.innerText="-"+amount;
+        this.damageCountDisplay.classList.remove("damage-popup")
+        void this.damageCountDisplay.offsetHeight;
+        this.damageCountDisplay.classList.add('damage-popup')
+        
+        this.popupTimeout=setTimeout(() => {
+           this.damageCountDisplay.innerText=""
+           this.damageCountDisplay.classList.remove("damage-popup") 
+        }, 900);
+        
+
+    }
+    heal(amount){
+        this.hp=Math.min(this.maxHP,this.hp+amount);
+        this.updateUI()
+    }
+    configRound(round){
+        const scale=Math.floor((Math.max(1, round)-1)/2)
+
+        this.tickDamage= this.baseTickDamage+scale;
+        this.mistypeDamage= this.baseMistypeDamage+scale*2
+    }
+    loop(time){
+        if(!this.isRunning)return;
+        if(!this.lastFrame){
+            this.lastFrame=time
+        }
+        const difference = time-this.lastFrame;
+        this.lastFrame=time;
+        this.elapsedTicks+=difference
+
+        if(this.elapsedTicks>=this.tick){
+            this.elapsedTicks%=this.tick;
+            this.takeDamage(this.tickDamage)
+        }
+        const progress=this.elapsedTicks/this.tick;
+        this.damageProgressDisplay.style.strokeDashoffset=100-(progress*100)
+requestAnimationFrame(this.loop)
+    }
+    start(){
+        if(this.isRunning)return;
+        this.lastFrame=null;
+        this.isRunning=true;
+requestAnimationFrame(this.loop)
+
+    }
+    pause(){
+        this.isRunning=false
+        this.lastFrame=null;
+    }
+    resetTimer(){
+        this.elapsedTicks=0
+        this.lastFrame=null;
+        this.damageProgressDisplay.style.strokeDashoffset=100;
+    }
+}
+
+const playerHealth=new healthStuff(100, 6000)
 class endRoundStats{
     constructor(errors, accuracy, wpm, maxStreak, backspaces){
         this.errors=errors;
@@ -52,6 +144,8 @@ class endRoundStats{
 
 
 async function endRound(stats) {
+    playerHealth.pause()
+    playerHealth.resetTimer()
     const popupStack =document.getElementById("popup-stack")
     popupStack.innerHTML=""
     const earnedStats=[]
@@ -97,7 +191,7 @@ async function endRound(stats) {
     )
 
     earnedStats.push({
-        text: "Phrase complete Bonus!",
+        text: "Phrase complete!",
         color: "#16A34A"
     })
 
@@ -167,6 +261,7 @@ function waitSpaceBar(){
 //INCORRECT
 function onWordCompleteWithErrors(){
     streak=0;
+    playerHealth.takeDamage(playerHealth.mistypeDamage)
     updateStreakUI()
 
 }
@@ -213,5 +308,9 @@ function updateStreakUI(){
         container.classList.add("flame-1")
     }
 }
+function updateRoundUI(){
+    const countDisplay=document.getElementById("round-count");
+    countDisplay.innerText=round;
 
+}
 

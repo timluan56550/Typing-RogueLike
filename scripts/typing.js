@@ -40,8 +40,10 @@ cloneKeyboard.play();
 const typingDisplay=document.getElementById("typing-display")
 
 function spawnNewPhrase(){
-    
-  
+    round++;
+    updateRoundUI()
+    playerHealth.configRound(round)
+    playerHealth.resetTimer()
     currentPhrase= randomWordPhrase();
     currentIndex=0;
     currentStartIndex=0;
@@ -88,7 +90,10 @@ window.addEventListener("keydown", (e)=>{
     if(!isGameActive) return;
     if(e.key.length>1 && e.key!=="Backspace") return;
     if (e.key!=="Backspace") {soundKeyboard();}
-    if(currentIndex===0) {gameStartTime=performance.now()}
+
+    if(currentIndex===0) {gameStartTime=performance.now()
+        playerHealth.start()
+    }
 
     typingDisplay.classList.add("typing")
     clearTimeout(typingTimer)
