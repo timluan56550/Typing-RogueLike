@@ -133,7 +133,7 @@ transition: opacity 0.5s ease-out;
     --flame-top: lightskyblue;
     --stroke-color: mediumblue;
     --flame-size:0.95;
-    --glow-color: rgba(0, 190, 255, 0.745)ray;
+    --glow-color: rgba(0, 190, 255, 0.745);
 
 
 }
@@ -275,7 +275,13 @@ filter: drop-shadow(0 0 0 var(--stroke-color));
     animation: fadeOut 0.8s ease-out forwards;
 }
 @keyframes fadeOut{
-    0%, 80% {
+ 
+   
+    0%{
+        opacity: 1;
+        transform: scale(0.55);
+    }
+    20%,80% {
         opacity:1;
         transform: scale(1.05);
     }
@@ -289,10 +295,10 @@ filter: drop-shadow(0 0 0 var(--stroke-color));
     animation: hpShake 0.2s ease-in-out
 }
 @keyframes hpShake{
-    0% {transform: translateX(0);}
-    25% {transform: translateX(-4px);}
-    75% {transform: translateX(4px);}
-    0% {transform: translateX(0);}
+    0% {transform: translate(-50%, -50%);}
+    25% {transform: translate(calc(-50% - 2px), -50%);}
+    75% {transform: translate(calc(-50% + 2px), -50%);}
+    100% {transform: translate(-50%, -50%);}
 }
 #round-stuff{
     display: flex;
@@ -313,6 +319,97 @@ filter: drop-shadow(0 0 0 var(--stroke-color));
     font-size: 1.5rem;
     color: #dae3eb;
 }
+
+
+
+
+#coin-stuff{
+    position: absolute;
+    top: 30%;
+    left: 16%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "Roboto Mono";
+
+}
+#coin-count{
+    font-size: 2rem;
+    color: #e2b714;
+    display: inline-block;
+}
+#coin-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #e2b714;
+    color: #212830;
+    font-size:1rem;
+}
+#coin-count.coin-tick{
+    animation: coinShake 0.2s ease-out;
+}
+@keyframes coinShake {
+   0%{transform: translateY(-3px); color:#fff3b0} 
+   100%{transform: translateY(1px); color:#e2b714}
+}
+
+#coin-popup-stack{
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: -30%;
+    margin-bottom: -0.4rem;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+
+}
+.coin-stack-popup{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: "Roboto Mono";
+    font-size: 1.2rem;
+    color: #e2b714;
+    max-height: 2rem;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out, opacity 0.2s ease-out, transform 0.2s ease-out;
+    animation: stackAppear 0.2s ease-out
+}
+.coin-stack-popup.removing{
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(6px);
+}
+.coin-stack-popup .mini-coin{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height:1rem;
+    border-radius: 50%;
+    background: #e2b714;
+    color: #212830;
+    font-size: 1rem;
+}
+@keyframes stackAppear{
+    0% {opacity: 0; transform: translateY(6px) scale(0.9);}
+    100% {opacity: 1; transform: translateY(0) scale(1);}
+}
+
+
+
+
+
+
+
+
+
+
 
 #popup-stack{
     position: absolute;

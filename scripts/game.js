@@ -3,11 +3,88 @@ let currentTarget=null;
 let streak=0
 let maxStreak=0
 let backspaceCount=0;
+
+
+
+
 function wait(time){
     return new Promise(
         done=>setTimeout(done, time)
     )
 }
+
+class coinStuff{
+constructor(){
+    this.coins=0;
+    this.queue=[]
+    this.isProcess=false;
+    this.countDisplay=document.getElementById("coin-count")
+    this.popupStack=document.getElementById("coin-popup-stack")
+    this.updateUI()
+}
+
+    updateUI(){
+        this.countDisplay.innerText=this.coins;
+    }
+    calcWordCoins(streak){
+        if (streak<5) return 0;
+        if (streak<15) return 1;
+        if (streak<25){
+            return (streak-15)%3===2 ?2:1
+        }
+        if(streak<50){
+            return (streak-25)%3===0?1:2
+        }
+    }
+    queueCoins(amount){
+        if(amount<=0) return;
+        const popup=document.createElement("div")
+        popup.className="coin-stack-popup"
+        popup.innerHTML=`<span class="stack-number">+${amount}</span>
+    <span class="mini-coin"></span>`
+    this.popupStack.appendChild(popup)
+    this.queue.push({
+        remaining: amount, popup
+    })
+    this.processQueue();
+    }
+    async processQueue(){
+        if(this.isProcess) return;
+        this.isProcess=true;
+
+
+        while(this.queue.length>0){
+            const current=this.queue[0]
+            const number=current.popup.querySelector(".stack-number")
+            let tickCount=0;
+
+            while(current.remaining>0){
+                const delay=Math.max(45,Math.round(800*Math.pow(0.70, tickCount)))
+
+                await wait(delay)
+                tickCount++
+                current.remaining--
+                this.coins++;
+                this.updateUI()
+                number.innerText="+"+current.remaining;
+                this.countDisplay.classList.remove("coin-tick")
+                void this.countDisplay.offsetHeight
+                this.countDisplay.classList.add("coin-tick")
+            }
+
+        current.popup.classList.add("removing");
+        await wait(400)
+        //remove and move onto the next
+        current.popup.remove()
+        this.queue.shift()
+        }
+    this.isProcess=false
+
+    }
+}
+
+
+
 class healthStuff{
     constructor(maxHP=100, tick=6000){
         this.hp=maxHP
@@ -44,8 +121,12 @@ this.popupTimeout=null;
         
         this.damageCountDisplay.innerText="-"+amount;
         this.damageCountDisplay.classList.remove("damage-popup")
+        this.hpDisplay.classList.remove("hp-hit")
+        void this.hpDisplay.offsetHeight
         void this.damageCountDisplay.offsetHeight;
         this.damageCountDisplay.classList.add('damage-popup')
+        this.hpDisplay.classList.add("hp-hit")
+
         
         this.popupTimeout=setTimeout(() => {
            this.damageCountDisplay.innerText=""
@@ -99,7 +180,6 @@ requestAnimationFrame(this.loop)
     }
 }
 
-const playerHealth=new healthStuff(100, 6000)
 class endRoundStats{
     constructor(errors, accuracy, wpm, maxStreak, backspaces){
         this.errors=errors;
@@ -270,6 +350,8 @@ function onWordCompleteWithoutErrors(){
     streak++;
     if(streak>maxStreak){
     maxStreak=streak}
+    const earned=playerCoins.calcWordCoins(streak)
+    playerCoins.queueCoins(earned)
     updateStreakUI()
 
 }
@@ -313,4 +395,5 @@ function updateRoundUI(){
     countDisplay.innerText=round;
 
 }
-
+const playerHealth=new healthStuff(100, 6000)
+const playerCoins=new coinStuff()
