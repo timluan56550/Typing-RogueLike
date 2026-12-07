@@ -1,4 +1,4 @@
-let round=3;
+let round=0;
 let currentTarget=null;
 let streak=0
 let maxStreak=0
@@ -571,6 +571,6 @@ function updateRoundUI(){
     countDisplay.innerText=round;
 
 }
-const playerHealth=new healthStuff(100, 6000)
+const playerHealth=new healthStuff(200, 6000)
 const playerCoins=new coinStuff()
 const playerBoss=new bossStuff()
