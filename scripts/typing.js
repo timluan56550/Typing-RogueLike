@@ -115,6 +115,7 @@ window.addEventListener("keydown", (e)=>{
 
 
 
+    
     if(e.key==="Backspace"){
         if(playerBoss.hasModifier("noBackspacing")) return;
         if(currentIndex>currentStartIndex){

@@ -29,6 +29,7 @@ const bossModifier=[
         title:"2X DAMAGE",
         effect:()=>{playerHealth.mistypeDamage*=2}
     },
+
 ]
 
 class bossStuff{
@@ -150,11 +151,6 @@ requestAnimationFrame(this.loop)
     }
     
 }
-
-
-
-
-
 
 
 

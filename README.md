@@ -7,12 +7,13 @@ A fun typing test surviving game!
  - Every 6 seconds or a mistyped word loses your hp - the damage scales per round
  - Every 5 round there is a harder challenge!
  - Press space to continue to the next round as well as fast forwards the stats shown at the end of a round
+
  
 
 ![game](images/readme.png)
 
 Adding more features in the future!
-Currently nothing happens when you die
+Currently nothing happens when you die.
 
 Music I used:
 
