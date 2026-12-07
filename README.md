@@ -9,7 +9,7 @@ A fun typing test surviving game!
  - Press space to continue to the next round as well as fast forwards the stats shown at the end of a round
 
  
-
+Image of my game
 ![game](images/readme.png)
 
 Adding more features in the future!
