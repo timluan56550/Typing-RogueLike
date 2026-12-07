@@ -44,11 +44,12 @@ function spawnNewPhrase(){
     updateRoundUI()
     playerHealth.configRound(round)
     playerHealth.resetTimer()
+    playerBoss.checkRound(round, currentPhrase.length)
+        const isBoss=round>0 && round%5===0;
 
-    const isBoss=round>0 && round%5===0;
     currentPhrase= randomWordPhrase(isBoss);
 
-    playerBoss.checkRound(round, currentPhrase.length)
+
     currentIndex=0;
     currentStartIndex=0;
     isGameActive=true;
@@ -115,7 +116,7 @@ window.addEventListener("keydown", (e)=>{
 
 
 
-    
+
     if(e.key==="Backspace"){
         if(playerBoss.hasModifier("noBackspacing")) return;
         if(currentIndex>currentStartIndex){

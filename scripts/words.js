@@ -41,8 +41,8 @@ const wordCount=25;
 
 function randomWordPhrase(){
     const punctuationStacks=(typeof playerBoss!=="undefined" && playerBoss.activeModifiers)?
-    playerBoss.activeModifiers.filter(modifier=>modifier.id==="morePunctuaction"):0
-    const symbolChance= Math.min(0.30, punctuationStacks*0.1)
+    playerBoss.activeModifiers.filter(modifier=>modifier.id==="morePunctuation").length:0
+    const symbolChance= Math.min(0.75, punctuationStacks*0.25)
 
     let wordPhrase=[];
     for(let x=0; x<wordCount; x++){
