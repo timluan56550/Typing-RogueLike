@@ -5,13 +5,14 @@ A fun typing test surviving game!
  - Start typing and get a good accuracy and words per minute
  - You get coins based off your streak and bonus coins at the end of the round
  - Every 6 seconds or a mistyped word loses your hp - the damage scales per round
+ - Every 5 round there is a harder challenge!
  - Press space to skip the stats shown at the end of a round
  
 
 ![game](images/readme.png)
 
 Adding more features in the future!
-
+Currently nothing happens when you die
 
 Music I used:
 

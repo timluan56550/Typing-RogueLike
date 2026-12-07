@@ -1,8 +1,159 @@
-let round=0;
+let round=3;
 let currentTarget=null;
 let streak=0
 let maxStreak=0
 let backspaceCount=0;
+const bossModifier=[
+    {
+        id:"fasterClock",
+        title:"FASTER CLOCK",
+        timeScale: 0.75,
+        effect:()=>{ }
+    },
+    {
+        id:"morePunctuation",
+
+        title:"MORE PUNCTUATION",
+        injectSymbols: true,
+        effect:()=>{}
+    },
+    {
+        id:"noBackspacing",
+
+        title:"NO BACKSPACING",
+        effect:()=>{}
+    },
+    {
+        id:"2XDamage",
+
+        title:"2X DAMAGE",
+        effect:()=>{playerHealth.mistypeDamage*=2}
+    },
+]
+
+class bossStuff{
+    constructor(){
+        this.isBoss=false;
+        this.activeModifiers=[];
+
+        this.timeLimit=60000
+        this.timeLeft=60000
+        this.isRunning=false;
+        this.lastFrame=null;
+
+        this.gameBox=document.getElementById("game-box")
+        this.roundStuff=document.getElementById("round-stuff")
+        this.roundLabel=document.getElementById("round-label")
+        this.typeDisplay=document.getElementById("round-type")
+        this.timerCircle=document.getElementById("damage-timer")
+        this.timerProgress=document.getElementById("damage-progress")
+        this.timerCount=document.getElementById("damage-count")
+        this.loop=this.loop.bind(this)
+    }
+    randomModifiers(count){
+        const picked=[]
+        for (let x=0; x<count; x++){
+            const random=Math.floor(Math.random()*bossModifier.length)
+            picked.push(bossModifier[random])
+        }
+        return picked
+    }
+    hasModifier(id){
+        return this.activeModifiers.some(modifier=>modifier.id===id)
+    }
+
+checkRound(currentRound, charCount=60){
+    this.stop();
+    this.isBoss=currentRound>0&&currentRound%5===0
+    //remove
+    if(!this.isBoss){
+        this.activeModifiers=null;
+        this.gameBox.classList.remove("boss-mode")
+        this.roundStuff.classList.remove("boss-active")
+        this.roundLabel.innerText="round"
+        this.typeDisplay.innerText=""
+        this.timerCircle.classList.remove("boss-timer")
+        this.timerCount.innerText=""
+        return false
+    }
+
+    const bossTier=Math.floor(currentRound/5)
+    this.activeModifiers=this.randomModifiers(bossTier+1)
+    let combinedTime=1;
+    this.activeModifiers.forEach(modifier=>{
+        modifier.effect()
+        if(modifier.timeScale){
+            combinedTime*=modifier.timeScale
+        }
+    })
+    const baseTime=Math.max(15000, charCount*350);
+    this.timeLimit=Math.round(baseTime*combinedTime);
+    this.timeLeft=this.timeLimit
+
+    //this coutns how many of them there is
+    const counts={}
+    this.activeModifiers.forEach(modifier=>{
+        counts[modifier.title]=(counts[modifier.title]||0)+1
+    })
+
+    this.typeDisplay.innerHTML=Object.entries(counts).map(([title, quantity])=>{
+        const label=quantity>1? title+" x"+quantity:title;
+        return "<span class='modifier-pill'>"+label+"</span>"
+    }) .join("")
+
+    this.gameBox.classList.add("boss-mode")
+    this.roundStuff.classList.add("boss-active")
+    this.roundLabel.innerText="BOSS ROUND"
+
+    this.timerCircle.classList.add("boss-timer")
+    this.timerCircle.classList.remove("urgent")
+    this.updateTimerUI()
+    return true 
+    }
+    updateTimerUI(){
+        const secondsLeft=Math.max(0, Math.ceil(this.timeLeft/1000))
+        this.timerCount.innerText=secondsLeft+"s"
+
+        const ratio=Math.max(0, this.timeLeft/this.timeLimit)
+         this.timerProgress.style.strokeDashoffset=100-(ratio*100)
+
+         if(secondsLeft<=10){
+            this.timerCircle.classList.add("urgent");
+         }
+    }
+    start(){
+        if(this.isRunning||!this.isBoss)return;
+        this.lastFrame=null;
+        this.isRunning=true;
+    requestAnimationFrame(this.loop)
+
+    }
+    stop(){
+        this.isRunning=false
+        this.lastFrame=null;
+    }
+    loop(time){
+        if(!this.isRunning)return;
+        if(!this.lastFrame){
+            this.lastFrame=time
+        }
+        const difference = time-this.lastFrame;
+        this.lastFrame=time;
+        this.timeLeft-=difference
+        this.updateTimerUI()
+        if(this.timeLeft<=0){
+            this.stop()
+            playerHealth.takeDamage(playerHealth.hp, true)
+            return
+        }
+requestAnimationFrame(this.loop)
+    }
+    
+}
+
+
+
+
 
 
 
@@ -120,10 +271,11 @@ this.popupTimeout=null;
         this.hpFillDisplay.style.width=percent+"%"
         this.hpCountDisplay.innerText=this.hp+" / "+this.maxHP
     }
-    takeDamage(amount){
+    takeDamage(amount, silent=false){
         this.hp=Math.max(0,this.hp-amount)
         this.updateUI()
-        
+
+        if(!silent){
         this.damageCountDisplay.innerText="-"+amount;
         this.damageCountDisplay.classList.remove("damage-popup")
         this.hpDisplay.classList.remove("hp-hit")
@@ -132,14 +284,15 @@ this.popupTimeout=null;
         this.damageCountDisplay.classList.add('damage-popup')
         this.hpDisplay.classList.add("hp-hit")
 
-        
+        clearTimeout(this.popupTimeout)
         this.popupTimeout=setTimeout(() => {
            this.damageCountDisplay.innerText=""
            this.damageCountDisplay.classList.remove("damage-popup") 
         }, 900);
-        
-
     }
+}
+
+    
     heal(amount){
         this.hp=Math.min(this.maxHP,this.hp+amount);
         this.updateUI()
@@ -230,6 +383,7 @@ class endRoundStats{
 
 async function endRound(stats) {
     playerHealth.pause()
+    playerBoss.stop()
     playerHealth.resetTimer()
     const popupStack =document.getElementById("popup-stack")
     popupStack.innerHTML=""
@@ -308,7 +462,7 @@ async function endRound(stats) {
         const popup=document.createElement("div")
         popup.className="stacked-popup";
         popup.style.color= item.color;
-        popup.innerText=item.text+" (+"+item.coins+" coins)"
+        popup.innerText=item.coins>0?item.text+" (+"+item.coins+" coins)":item.text
         popupStack.appendChild(popup)
     
         if(item.coins>0){
@@ -363,7 +517,7 @@ function waitSpaceBar(){
 //INCORRECT
 function onWordCompleteWithErrors(){
     streak=0;
-    playerHealth.takeDamage(playerHealth.mistypeDamage)
+    playerHealth.takeDamage(playerHealth.mistypeDamage, playerBoss.isBoss)
     updateStreakUI()
 
 }
@@ -419,3 +573,4 @@ function updateRoundUI(){
 }
 const playerHealth=new healthStuff(100, 6000)
 const playerCoins=new coinStuff()
+const playerBoss=new bossStuff()

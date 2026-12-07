@@ -26,15 +26,32 @@ const wordBank=[
   "foot", "yet", "busy", "test", "record", "boat", "common", "gold", "possible", "plane", "age", "dry", "wonder", "laugh", "thousand", "ago", "ran", "check", "game",
   "shape", "yes", "hot", "miss", "brought", "heat", "snow", "bed", "bring", "sit", "perhaps", "fill", "east", "weight", "language", "among"
 ]
+const punctuationBank=[
+  (word)=>word+",",
+  (word)=>word+";",
+  (word)=>word+":",
+  (word)=>word+"!",
+  (word)=>word+"?",
+  (word)=>word+`"${w}"`,
+  (word)=>word+"-"+wordBank[Math.floor(Math.random()*wordBank.length)],
+  (word)=>word+Math.floor(Math.random()*1000),
 
+]
 const wordCount=25;
 
 function randomWordPhrase(){
-    
+    const punctuationStacks=(typeof playerBoss!=="undefined" && playerBoss.activeModifiers)?
+    playerBoss.activeModifiers.filter(modifier=>modifier.id==="morePunctuaction"):0
+    const symbolChance= Math.min(0.30, punctuationStacks*0.1)
+
     let wordPhrase=[];
     for(let x=0; x<wordCount; x++){
-        const randomWordIndex=Math.floor(Math.random()*wordBank.length)
-        wordPhrase.push(wordBank[randomWordIndex])
+        let word=wordBank[Math.floor(Math.random()*wordBank.length)]
+        if(symbolChance>0&&Math.random()<symbolChance){
+          const pattern= punctuationBank[Math.floor(Math.random()*punctuationBank.length)]
+        word=pattern(word)
+        }
+        wordPhrase.push(word)
       }
     const phrase=wordPhrase.join(" ")
     return phrase.charAt(0).toUpperCase()+phrase.slice(1)+"."

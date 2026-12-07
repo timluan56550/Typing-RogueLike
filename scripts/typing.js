@@ -44,7 +44,11 @@ function spawnNewPhrase(){
     updateRoundUI()
     playerHealth.configRound(round)
     playerHealth.resetTimer()
-    currentPhrase= randomWordPhrase();
+
+    const isBoss=round>0 && round%5===0;
+    currentPhrase= randomWordPhrase(isBoss);
+
+    playerBoss.checkRound(round, currentPhrase.length)
     currentIndex=0;
     currentStartIndex=0;
     isGameActive=true;
@@ -91,8 +95,13 @@ window.addEventListener("keydown", (e)=>{
     if(e.key.length>1 && e.key!=="Backspace") return;
     if (e.key!=="Backspace") {soundKeyboard();}
 
-    if(currentIndex===0) {gameStartTime=performance.now()
-        playerHealth.start()
+    if(currentIndex===0) {
+        gameStartTime=performance.now()
+        if(playerBoss.isBoss){
+        playerBoss.start()
+        }else{
+            playerHealth.start()
+        }
     }
 
     typingDisplay.classList.add("typing")
@@ -107,6 +116,7 @@ window.addEventListener("keydown", (e)=>{
 
 
     if(e.key==="Backspace"){
+        if(playerBoss.hasModifier("noBackspacing")) return;
         if(currentIndex>currentStartIndex){
         backspaceCount++
         currentIndex--;
