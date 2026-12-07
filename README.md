@@ -6,7 +6,7 @@ A fun typing test surviving game!
  - You get coins based off your streak and bonus coins at the end of the round
  - Every 6 seconds or a mistyped word loses your hp - the damage scales per round
  - Every 5 round there is a harder challenge!
- - Press space to skip the stats shown at the end of a round
+ - Press space to continue to the next round as well as fast forwards the stats shown at the end of a round
  
 
 ![game](images/readme.png)

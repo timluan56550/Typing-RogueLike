@@ -67,10 +67,10 @@ checkRound(currentRound, charCount=60){
     this.isBoss=currentRound>0&&currentRound%5===0
     //remove
     if(!this.isBoss){
-        this.activeModifiers=null;
+        this.activeModifiers=[];
         this.gameBox.classList.remove("boss-mode")
         this.roundStuff.classList.remove("boss-active")
-        this.roundLabel.innerText="round"
+        this.roundLabel.innerText="ROUND"
         this.typeDisplay.innerText=""
         this.timerCircle.classList.remove("boss-timer")
         this.timerCount.innerText=""
