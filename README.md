@@ -1,29 +1,18 @@
-# Type-Fast
-A fun typing test!
+# Type-RogueLike
+A fun typing test surviving game!
 
-**How to play**
+## How to play
+ - Start typing and get a good accuracy and words per minute
+ - You get coins based off your streak and bonus coins at the end of the round
+ - Every 6 seconds or a mistyped word loses your hp - the damage scales per round
+ - Press space to skip the stats shown at the end of a round
+ 
 
- - 3 different difficulties to choose from: Easy, Medium, and Hard!
- - Different difficulties change the goals of the WPM and Accuracy!
-        
-        Try to hit the Word Per Minute range!
-        Try to get over the given Accuracy!
-        
- - 2 Different modes: Phrases and Words!
-        
-        Phrases - Picks a random phrases out of a list of options!
-        Words - Combines 10 random words into a sentence!
+![game](images/readme.png)
 
- - Choose from 4 different themes! 
+Adding more features in the future!
 
-        Dark - Classic dark mode styles
-        Light - Classic light mode styles
-        Grass - A grassy themed UI and background!
-        Terra - A cozy tan theme!
 
-Make sure you let all the assets load in!
-
-If you don't here the music after clicking or pressing a key, refresh the screen, thanks!
 Music I used:
 
 Music: https://www.bensound.com/free-music-for-videos

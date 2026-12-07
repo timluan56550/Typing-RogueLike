@@ -18,11 +18,14 @@ constructor(){
     this.coins=0;
     this.queue=[]
     this.isProcess=false;
+    this.fastMode=false
     this.countDisplay=document.getElementById("coin-count")
     this.popupStack=document.getElementById("coin-popup-stack")
     this.updateUI()
 }
-
+    setFastMode(enabled){
+        this.fastMode=enabled
+    }
     updateUI(){
         this.countDisplay.innerText=this.coins;
     }
@@ -59,7 +62,8 @@ constructor(){
             let tickCount=0;
 
             while(current.remaining>0){
-                const delay=Math.max(45,Math.round(800*Math.pow(0.70, tickCount)))
+                const delay= this.fastMode ? 15:
+                Math.max(45,Math.round(600*Math.pow(0.70, tickCount)));
 
                 await wait(delay)
                 tickCount++
@@ -73,11 +77,12 @@ constructor(){
             }
 
         current.popup.classList.add("removing");
-        await wait(400)
+        await wait(this.fastMode? 50:400)
         //remove and move onto the next
         current.popup.remove()
         this.queue.shift()
         }
+        this.fastMode=false
     this.isProcess=false
 
     }
@@ -234,52 +239,62 @@ async function endRound(stats) {
     if(stats.isFlawless()){
         earnedStats.push({
             text: "Flawless! (100% Accuracy, 0 Backspaces)",
-            color: "#FBBF24"
+            color: "#FBBF24",
+            coins: 5
             //#D97706
         })
     }else if(stats.isPerfected()){
         earnedStats.push({
             text: "Perfected! (100% Accuracy)",
-            color: "#CBD5E1"
+            color: "#CBD5E1",
+            coins: 3
             //#64748B
         })
     }else if(stats.isFlow()){
         earnedStats.push({
             text: "Pure Flow! (0 Backspaces)",
-            color: "#22D3EE"
+            color: "#22D3EE",
+            coins: 2
             //#0891B2
         })
     }else{
         earnedStats.push({
             text: "Accuracy: "+stats.accuracy+"%",
-            color: "#4ADE80"
+            color: "#4ADE80",
+            coins: stats.accuracy>=90 ? 3: stats.accuracy>=80 ? 2: stats.accuracy>=65 ?1:0
             //#16A34A
         })
     }
     //  if (stats.isHighStreak()){}
         earnedStats.push({
             text:`Highest Streak: ${stats.maxStreak} words`,
-            color: "#D97706"
+            color: "#D97706",
+            coins: stats.maxStreak>=25 ? 3: stats.maxStreak>=15 ? 2: stats.maxStreak>=5 ?1:0
+
         })
     
     earnedStats.push(
         {
             text: wpmTier,
-            color: "#64748B"
+            color: "#64748B",
+            coins: stats.wpm>=100 ? 4: stats.wpm>=75 ? 3: stats.wpm>=60 ?2:stats.wpm>=20 ? 1:0
 
         }
     )
 
     earnedStats.push({
         text: "Phrase complete!",
-        color: "#16A34A"
+        color: "#16A34A",
+        coins: 5
     })
 
     await wait(500)
     let skip=false;
+    let shownCount=0
     const isSkip=(e)=>{
         if(e.code==="Space"){
             skip=true;
+            playerCoins.setFastMode(true)
         }
     }
 
@@ -293,29 +308,36 @@ async function endRound(stats) {
         const popup=document.createElement("div")
         popup.className="stacked-popup";
         popup.style.color= item.color;
-        popup.innerText=item.text
+        popup.innerText=item.text+" (+"+item.coins+" coins)"
         popupStack.appendChild(popup)
     
-
+        if(item.coins>0){
+            playerCoins.queueCoins(item.coins);
+        }
+        shownCount++
     for (let x=0; x<1000; x+=50){
         if(skip) break;
         await wait(50)
     }
 }
     if(skip){
-        popupStack.innerHTML=""
-        earnedStats.forEach(item => {
+        for (let x=shownCount; x<earnedStats.length; x++){
+            const item=earnedStats[x]
             const popup=document.createElement("div")
             popup.className="stacked-popup";
             popup.style.color= item.color;
             popup.innerText=item.text
             popupStack.appendChild(popup)
-        });
+            if(item.coins>0){
+                playerCoins.queueCoins(item.coins);
+            }
+        }
     }
 
     window.removeEventListener("keydown", isSkip)
     await waitSpaceBar();
 
+    playerCoins.setFastMode(true)
     popupStack.innerHTML="";
     backspaceCount=0
     streak=0
